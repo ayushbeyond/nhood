@@ -31,6 +31,15 @@ a{color:inherit}
 aside{position:sticky;top:62px;align-self:start;padding-top:56px}
 aside ol{list-style:none;counter-reset:s}
 aside li{counter-increment:s}
+aside li.ph-li{counter-increment:none;font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding:22px 0 6px}
+aside li.ph-li:first-child{padding-top:0}
+.part{margin-top:70px;padding:38px 0 34px;border-top:2px solid var(--ink)}
+.part h2{font-size:clamp(44px,5.6vw,80px);line-height:.95;margin:12px 0 14px}
+.part p{color:var(--muted);max-width:560px}
+.part+.sec{padding-top:30px}
+.see{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 30px}
+.see a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font:500 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:13px 18px;border-radius:999px;background:var(--green);color:var(--paper);transition:opacity .3s}
+.see a:hover{opacity:.85}
 aside a{display:flex;gap:14px;padding:9px 0;text-decoration:none;color:var(--muted);font-size:14.5px;transition:color .3s}
 aside a::before{content:counter(s,decimal-leading-zero);font:500 11px/2 var(--sans);letter-spacing:.12em}
 aside a.on,aside a:hover{color:var(--ink)}
@@ -89,7 +98,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 </head>
 <body>
 <div class="top"><div class="in">
-  <a class="brand" href="minimal.html"><img src="assets/neighbourhood-logo.svg" alt="">neighbourhood</a>
+  <a class="brand" href="https://nhood.vercel.app/" target="_blank" rel="noopener"><img src="assets/neighbourhood-logo.svg" alt="">neighbourhood</a>
   <div class="prog"><span class="label" id="pct">0% done</span><div class="bar"><i id="bar"></i></div></div>
 </div></div>
 
@@ -98,17 +107,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
   <main>
     <div class="intro">
       <span class="label">Website questionnaire · for Aayush &amp; Shefali</span>
-      <h1 class="serif">Help us shape the <span class="it">new site.</span></h1>
-      <p>Pick what you want the Neighbourhood website to do. Tap to choose, skip anything you’re unsure about, and add notes wherever you like. Your answers save on this device as you go, so you can come back later.</p>
-      <div class="meta"><span class="label">About 8 minutes</span><span class="label">8 short sections</span><span class="saved" id="saved"></span></div>
+      <h1 class="serif">The site, and the <span class="it">work behind it.</span></h1>
+      <p>Two short parts. First, how the new website should look and what it should show. Then, how events, messages and guests are handled today, so we can see where AI and simple automation can save the team hours. Tap to choose, skip anything you’re unsure about, add notes anywhere. Answers save on this device as you go.</p>
+      <div class="meta"><span class="label">About 10 minutes</span><span class="label">2 parts · 7 sections</span><span class="saved" id="saved"></span></div>
     </div>
     <form id="f" autocomplete="on" onsubmit="return false"></form>
     <div class="finish" id="finish">
       <span class="label">All done</span>
       <h2 class="serif">Send it <span class="it">our way.</span></h2>
-      <p>Send your answers to Beyond Branding on WhatsApp, or copy them into an email. We’ll come back with a plan and a first draft.</p>
+      <p>Send your answers to Ayush at Beyond Branding. We’ll come back with the website direction and a simple plan for the automation.</p>
       <div class="btns">
         <button class="btn solid" id="wa" type="button">Send on WhatsApp</button>
+        <button class="btn" id="mail" type="button">Send by email</button>
         <button class="btn" id="copy" type="button">Copy answers</button>
         <button class="btn" id="dl" type="button">Download</button>
         <button class="btn" id="reset" type="button">Start over</button>
@@ -121,72 +131,84 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 <script>
 // Set Beyond Branding's WhatsApp number (country code, digits only, e.g. "919xxxxxxxxx").
 // Left empty, WhatsApp opens and lets the founders pick who to send it to.
-const WA_NUMBER = "";
+const WA_NUMBER = "19108301588";
 
+const LIVE = "https://nhood.vercel.app";
 const S = [
- {id:"you",t:"About you",d:"So we know who’s answering.",q:[
+ {id:"you",part:1,t:"About you",d:"So we know who’s answering.",q:[
   {id:"name",t:"Your name",type:"text",ph:"Aayush / Shefali"},
   {id:"contact",t:"Best number or email to reach you",type:"text",ph:"+91 …"},
   {id:"decide",t:"Who signs off on the website?",type:"single",o:["Both of us","Aayush","Shefali","Someone else"]}
  ]},
- {id:"look",t:"Look & feel",d:"Two directions exist today. Pick one, or tell us to mix them.",q:[
+ {id:"look",part:1,t:"Creative direction",d:"Two directions are live. Open both on your phone, then tell us what feels like Neighbourhood.",links:[["Illustrated version",LIVE+"/"],["Minimal, photo-led version",LIVE+"/minimal.html"]],q:[
   {id:"direction",t:"Which direction feels most like Neighbourhood?",type:"cards",o:[
-    ["Illustrated","Watercolour façade, auto-rickshaw, playful details. The current live site."],
-    ["Minimal & photo-led","Big photos, quiet type, lots of white space. The new version."],
+    ["Illustrated","Watercolour façade, auto-rickshaw, playful details."],
+    ["Minimal & photo-led","Big photos, quiet type, lots of white space."],
     ["A mix","Illustrated hero, then calm and photo-led below."],
-    ["Not sure yet","Show us a little more of each."]]},
+    ["Neither yet","Show us another direction."]]},
+  {id:"likeIll",t:"What do you like in the illustrated version?",type:"multi",o:["The watercolour façade","The auto-rickshaw","Handwritten notes","Colours","The playful copy","Event cards","Nothing in particular"]},
+  {id:"likeMin",t:"What do you like in the minimal version?",type:"multi",o:["Big photos","Calm, premium feel","Menu list with photos","Swipe-through of the space","Typography","Less scrolling","Nothing in particular"]},
   {id:"mood",t:"Pick up to three words the site should feel like",type:"multi",max:3,o:["Warm","Calm","Premium","Playful","Community-first","Homely","Artsy","Travel-inspired"]},
-  {id:"illus",t:"The watercolour illustration and auto-rickshaw",type:"single",o:["Keep them front and centre","Keep a small touch","Drop them"]},
   {id:"lookNote",t:"Any café or brand sites you love? Paste links",type:"textarea",ph:"Links or names, and what you like about them",opt:true}
  ]},
- {id:"pages",t:"Pages & sections",d:"Choose what should be on the site. We’ve pre-ticked the usual ones.",q:[
-  {id:"sections",t:"What should the site include?",type:"multi",def:["This week & events","Menu","The space","Our story","Visit & map"],o:["This week & events","Rituals (Friday games, Sunday reads)","Menu","The space","Guest photos","Reviews","Our story","Community Room","Nook & Cranny","Visit & map","Journal / blog","Careers","Press & features","Gift cards","Shop (beans, merch)"]},
-  {id:"pageStyle",t:"One long page or separate pages?",type:"single",o:["One long page","Home + separate pages (Menu, Events, Community Room)","You decide"]}
- ]},
- {id:"menu",t:"Menu",d:"How guests should see what you serve.",q:[
+ {id:"pages",part:1,t:"Sections to show",d:"Choose what goes on the site. We’ve pre-ticked the usual ones.",q:[
+  {id:"sections",t:"What should the site include?",type:"multi",def:["This week & events","Rituals (Friday games, Sunday reads)","Menu","The space","Our story","Visit & map"],o:["This week & events","Rituals (Friday games, Sunday reads)","Menu","The space","Guest photos","Reviews","Our story","Community Room","Nook & Cranny","Visit & map","Journal / blog","Careers","Press & features","Gift cards","Shop (beans, merch)"]},
   {id:"menuStyle",t:"How should the menu appear?",type:"cards",o:[
     ["Full digital menu","Every item and price, easy to read on a phone."],
     ["Highlights + PDF","A few favourites with photos, full menu as a download."],
-    ["Link out","Send people to Zomato or Swiggy for the menu."],
+    ["Link out","Send people to Zomato or Swiggy."],
     ["Photo menu","Large photos of signature items, few words."]]},
-  {id:"prices",t:"Show prices on the site?",type:"single",o:["Yes","No","Only on the full menu"]},
-  {id:"tags",t:"Food labels to show",type:"multi",o:["Veg / non-veg","Vegan","Jain","Eggless","Gluten-free","Contains nuts","Chef’s pick"]},
-  {id:"menuChange",t:"How often does the menu change?",type:"single",o:["Rarely","Every season","Monthly","Weekly specials"]}
- ]},
- {id:"book",t:"Bookings & orders",d:"What guests can do on the site, not just read.",q:[
-  {id:"tables",t:"Table reservations",type:"single",o:["Walk-ins only","Reserve on WhatsApp","Booking form on the site","Link to Zomato / District"]},
-  {id:"ordering",t:"Online ordering",type:"single",o:["Swiggy / Zomato buttons","Order for pickup on WhatsApp","No ordering"]},
-  {id:"events",t:"Event sign-ups (games night, reads, pop-ups)",type:"single",o:["Keep Razorpay + Google Form as now","One booking page per event, with payment","Register on WhatsApp","Just announce, no sign-up"]},
-  {id:"room",t:"Community Room enquiries",type:"single",o:["Enquiry form (date, guests, occasion)","WhatsApp button","Phone call only","Not needed"]},
-  {id:"extras",t:"Anything else guests should be able to do?",type:"multi",o:["Buy gift cards","Buy beans or merch","Join a WhatsApp community","Sign up for news by email","Leave a note for the note wall","Apply for a job"]}
- ]},
- {id:"content",t:"Content & updates",d:"Keeping the site alive after launch.",q:[
-  {id:"updater",t:"Who updates events and menu changes?",type:"single",o:["We’ll do it ourselves (needs an easy editor)","Beyond Branding handles it","A bit of both"]},
-  {id:"eventFreq",t:"How often do new events or pop-ups come up?",type:"single",o:["Every week","A few a month","Once a month","Rarely"]},
-  {id:"insta",t:"Instagram on the site",type:"single",o:["Live feed of latest posts","Hand-picked photos only","Just a link"]},
-  {id:"reviews",t:"Google reviews on the site",type:"single",o:["Show live rating and reviews","A few chosen quotes","Skip"]}
- ]},
- {id:"practical",t:"Practical bits",d:"Domain, photos, language and timing.",q:[
-  {id:"domain",t:"Do you own a domain?",type:"single",o:["Yes","No, help us buy one","Not sure"]},
-  {id:"domainName",t:"If yes, which one?",type:"text",ph:"e.g. neighbourhood.cafe",opt:true},
+  {id:"siteDo",t:"What should guests be able to do on the site?",type:"multi",def:["RSVP for events"],o:["RSVP for events","Pay for paid events","Reserve a table","Enquire about the Community Room","Order on Swiggy / Zomato","Join the weekly email","Join a WhatsApp community","Buy gift cards"]},
   {id:"photos",t:"Photos for the site",type:"single",o:["Use what we have","Plan a proper shoot","Use guest and Instagram photos"]},
-  {id:"lang",t:"Language",type:"single",o:["English","English + Hindi"]},
-  {id:"google",t:"Is your Google Business profile up to date?",type:"single",o:["Yes","Needs work","Not sure"]},
+  {id:"domain",t:"Domain",type:"single",o:["We own one","Help us buy one","Keep nhood.vercel.app for now"]},
   {id:"when",t:"When would you like it live?",type:"single",o:["As soon as possible","Within a month","Before a launch or event","No rush"]}
  ]},
- {id:"last",t:"Anything else",d:"Last thoughts.",q:[
-  {id:"must",t:"Must-haves we haven’t asked about",type:"textarea",ph:"Anything the site has to do",opt:true},
-  {id:"avoid",t:"Anything you definitely don’t want",type:"textarea",ph:"Colours, words, features…",opt:true}
+ {id:"events",part:2,t:"Events & RSVPs",d:"How sign-ups work today, and where they leak.",q:[
+  {id:"rsvpNow",t:"How do guests sign up today?",type:"multi",o:["Google Forms","Razorpay pages","Instagram DMs","Calls / WhatsApp","Walk-in only"]},
+  {id:"eventsMonth",t:"Roughly how many events a month?",type:"single",o:["1–4","5–10","10+"]},
+  {id:"noshow",t:"Do people who sign up turn up?",type:"single",o:["Almost always","Some don’t","Seats often go empty","We don’t track it"]},
+  {id:"remind",t:"Do guests get a reminder before the event?",type:"single",o:["No","Yes, we message by hand","Sometimes"]},
+  {id:"waitlist",t:"When an event fills up…",type:"single",o:["We keep a waitlist by hand","We just say it’s full","Hasn’t happened"]}
+ ]},
+ {id:"ops",part:2,t:"Where time goes",d:"The repetitive work we can take off the team.",q:[
+  {id:"timeSinks",t:"What eats the most team time each week? Pick up to four",type:"multi",max:4,o:["Same DMs and calls (timings, menu, pets…)","RSVP lists and payments","Reminders and follow-ups","Instagram posts and captions","Making reels","Replying to reviews","Emails: bookings, collabs, vendors","Menu and price updates","Staff rosters","Stock and ordering","Accounts and reports"]},
+  {id:"dms",t:"How many repeat questions a day (DMs, calls, WhatsApp)?",type:"single",o:["Under 10","10–30","30+","Not sure"]},
+  {id:"social",t:"Who handles Instagram?",type:"single",o:["We do","A team member","An agency / freelancer","No one regularly"]},
+  {id:"reels",t:"Reels",type:"single",o:["Want more, no time","We make them","Not our style"]},
+  {id:"pos",t:"Billing / POS system",type:"single",o:["Petpooja","Posist / Restroworks","Other","Manual"]}
+ ]},
+ {id:"guests",part:2,t:"Guests & reviews",d:"Bringing people back.",q:[
+  {id:"data",t:"Do you have past guests’ emails or numbers?",type:"single",o:["Yes, in Forms and Razorpay","Scattered across places","Hardly any"]},
+  {id:"contactBack",t:"Do you ever message past guests?",type:"single",o:["Never","Instagram only","WhatsApp broadcast","Email"]},
+  {id:"wa",t:"Which WhatsApp do guests reach?",type:"single",o:["A personal number","WhatsApp Business app","WhatsApp Business API","Not sure"]},
+  {id:"reviewsAsk",t:"Do you ask for Google or Zomato reviews?",type:"single",o:["Never","Sometimes, in person","We have a QR on the table"]}
+ ]},
+ {id:"ai",part:2,t:"Where AI can help",d:"AI drafts, the team approves. Tick what would make the biggest difference.",links:[["Read the AI playbook (PDF)","assets/docs/neighbourhood-ai-playbook.pdf"]],q:[
+  {id:"aiWant",t:"What would you want running for you?",type:"multi",o:["Auto confirm + reminder on WhatsApp","Waitlist that frees seats by itself","Comment “RSVP” → link by DM","Weekly Thursday email to guests","Thank-you + review ask after events","Captions and carousel copy","Reels cut from event clips","Inbox sorting (bookings, collabs, vendors)","Review replies drafted","Weekly report: RSVPs, no-shows, top posts","Answers to common DMs"]},
+  {id:"top",t:"If we fix just one thing first, what should it be?",type:"textarea",ph:"The problem you’d pay to make disappear"},
+  {id:"stack",t:"How would you like to start?",type:"cards",o:[
+    ["Free first","₹0 a month. Some steps stay manual."],
+    ["Hands-free","Paid tools, about ₹1,500–3,300 a month."],
+    ["Trial, then decide","Run free for a month, then review."],
+    ["Talk it through","Walk us through it in person."]]},
+  {id:"waNumber",t:"Which WhatsApp number should guests hear from?",type:"text",ph:"+91 …",opt:true},
+  {id:"other",t:"Anything else in the business you’d like help with?",type:"textarea",ph:"Staff, stock, Nook & Cranny, pop-ups, anything",opt:true}
  ]}
 ];
+const PARTS={1:["Part one","The website","Creative direction, sections and what the site should do."],2:["Part two","The business","How things run today, and where AI and simple automation can save time."]};
 
-const KEY="nhood-questionnaire-v1";
+const KEY="nhood-questionnaire-v2";
 const f=document.getElementById('f'),toc=document.getElementById('toc');
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+let lastPart=0;
 S.forEach((s,i)=>{
+  if(s.part!==lastPart){lastPart=s.part;const P=PARTS[s.part];
+    f.insertAdjacentHTML('beforeend',`<div class="part" id="part${s.part}"><span class="label">${P[0]}</span><h2 class="serif">${P[1]}</h2><p>${P[2]}</p></div>`);
+    toc.insertAdjacentHTML('beforeend',`<li class="ph-li">${P[0]} · ${P[1]}</li>`);}
   const sec=document.createElement('section');sec.className='sec';sec.id=s.id;
   let h=`<header><span class="label">${String(i+1).padStart(2,'0')}</span><h2 class="serif">${s.t}</h2></header><p>${s.d}</p>`;
+  if(s.links)h+=`<div class="see">${s.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} <span>↗</span></a>`).join('')}</div>`;
   s.q.forEach(q=>{
     h+=`<div class="q" data-q="${q.id}"><div class="qt">${q.t}${q.opt?' <span class="label">· optional</span>':''}</div>`;
     if(q.max)h+=`<div class="qh">Choose up to ${q.max}</div>`;
@@ -248,7 +270,9 @@ progress();
 
 function summary(){
   const d=collect();let out='NEIGHBOURHOOD · WEBSITE QUESTIONNAIRE\n';
+  let lp=0;
   S.forEach((s,i)=>{
+    if(s.part!==lp){lp=s.part;out+=`\n=== ${PARTS[s.part][0].toUpperCase()}: ${PARTS[s.part][1].toUpperCase()} ===\n`}
     let block='';
     s.q.forEach(q=>{
       const v=q.type==='text'||q.type==='textarea'?d[q.id]:d[q.id].join(', ');
@@ -265,6 +289,7 @@ document.getElementById('wa').onclick=()=>{
   const url=(WA_NUMBER?`https://wa.me/${WA_NUMBER}`:'https://wa.me/')+'?text='+encodeURIComponent(summary());
   window.open(url,'_blank','noopener');
 };
+document.getElementById('mail').onclick=()=>{location.href='mailto:ayush@thebeyondbranding.com?subject='+encodeURIComponent('Neighbourhood · website & AI questionnaire')+'&body='+encodeURIComponent(summary())};
 document.getElementById('copy').onclick=async()=>{
   const txt=summary();
   try{await navigator.clipboard.writeText(txt);toast('Answers copied')}
