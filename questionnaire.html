@@ -33,6 +33,7 @@ aside ol{list-style:none;counter-reset:s}
 aside li{counter-increment:s}
 aside li.ph-li{counter-increment:none;font:500 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--green);padding:22px 0 6px}
 aside li.ph-li:first-child{padding-top:0}
+aside li.ph-li{padding-top:22px}
 .part{margin-top:70px;padding:38px 0 34px;border-top:2px solid var(--ink)}
 .part h2{font-size:clamp(44px,5.6vw,80px);line-height:.95;margin:12px 0 14px}
 .part p{color:var(--muted);max-width:560px}
@@ -87,6 +88,33 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .saved{font-size:12.5px;color:var(--muted)}
 
+
+.audit{padding:64px 0 56px;border-bottom:1px solid var(--line);scroll-margin-top:70px}
+.audit h2{font-size:clamp(34px,4.2vw,58px);line-height:1;margin:14px 0 18px}
+.audit .lead{color:var(--muted);max-width:620px;margin-bottom:34px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 16px 22px 0}
+.stats div+div{padding-left:16px;border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(30px,3.2vw,44px);line-height:1;margin-bottom:10px}
+.stats span{font-size:13px;line-height:1.4;color:var(--muted);display:block}
+.src{font-size:12px;color:var(--muted);margin-top:10px}
+.sub{font-size:24px;margin:44px 0 16px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.flow li::before{content:counter(f);font:500 11px/1 var(--sans);letter-spacing:.14em;color:var(--muted);display:block;margin-bottom:12px}
+.flow b{display:block;font:400 17px/1.25 var(--serif);margin-bottom:4px}
+.flow span{font-size:13px;color:var(--muted);line-height:1.4;display:block}
+.fix{margin-top:26px;padding:18px 20px;background:var(--ink);color:var(--paper);border-radius:4px;font-size:15px}
+.fix a{color:var(--paper);white-space:nowrap}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.pillars>div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px}
+.pillars h3{font-size:26px;margin:10px 0 12px}
+.pillars ul{list-style:none}
+.pillars li{font-size:14.5px;color:var(--muted);padding:7px 0 7px 18px;position:relative;border-top:1px solid var(--line)}
+.pillars li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:1px;background:var(--ink)}
+aside li.pre{counter-increment:none}
+aside li.pre a::before{content:"·"}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stats div,.stats div+div{padding:18px 12px 18px 0;border-left:0;border-top:1px solid var(--line)}.stats div:nth-child(-n+2){border-top:0}.flow,.pillars{grid-template-columns:1fr}}
 @media (max-width:860px){
   .layout{grid-template-columns:1fr}
   aside{display:none}
@@ -109,8 +137,57 @@ input:focus,textarea:focus{outline:none;border-color:var(--ink)}
       <span class="label">Website questionnaire · for Aayush &amp; Shefali</span>
       <h1 class="serif">The site, and the <span class="it">work behind it.</span></h1>
       <p>Two short parts. First, how the new website should look and what it should show. Then, how events, messages and guests are handled today, so we can see where AI and simple automation can save the team hours. Tap to choose, skip anything you’re unsure about, add notes anywhere. Answers save on this device as you go.</p>
-      <div class="meta"><span class="label">About 10 minutes</span><span class="label">2 parts · 7 sections</span><span class="saved" id="saved"></span></div>
+      <div class="meta"><span class="label">About 10 minutes</span><span class="label">Audit + 2 parts</span><span class="saved" id="saved"></span></div>
     </div>
+    <section class="audit" id="audit">
+      <span class="label">Start here · a quick audit</span>
+      <h2 class="serif">A loyal audience, a <span class="it">leaky funnel.</span></h2>
+      <p class="lead">We looked at @neighbourhood.idr, the listings and how events are booked today. People love the place; the gaps are in getting them from a post to a booked seat, and back again.</p>
+      <div class="stats">
+        <div><b class="serif">14,043</b><span>Instagram followers</span></div>
+        <div><b class="serif">1.4</b><span>feed posts a week, and no reels</span></div>
+        <div><b class="serif">114</b><span>average likes on sign-up posts, the lowest of any type</span></div>
+        <div><b class="serif">3.6×</b><span>the “Soon” menu teaser beat the average post</span></div>
+        <div><b class="serif">10</b><span>dining ratings on Zomato, at 3.4</span></div>
+      </div>
+      <p class="src">Metricool tracking 1 Aug – 29 Oct 2026; Zomato and Justdial listings, Oct 2026.</p>
+
+      <h3 class="serif sub">How an event fills today</h3>
+      <ol class="flow">
+        <li><b>A caption</b><span>ends with “link in bio”</span></li>
+        <li><b>Linktree</b><span>5 links: 2 Razorpay pages, 3 Google Forms</span></li>
+        <li><b>DMs and calls</b><span>the same questions, answered by hand</span></li>
+        <li><b>No reminder</b><span>people forget, seats go empty</span></li>
+        <li><b>No follow-up</b><span>emails collected, never used, no review asked</span></li>
+      </ol>
+      <p class="fix"><b>The fix:</b> one website that takes the booking, then confirms, reminds and thanks guests by itself. <a href="assets/docs/neighbourhood-ai-playbook.pdf" target="_blank" rel="noopener">Read the full playbook ↗</a></p>
+    </section>
+
+    <section class="audit" id="growth">
+      <span class="label">What the website does for the business</span>
+      <h2 class="serif">Instagram builds the vibe. <span class="it">The site turns it into bookings.</span></h2>
+      <div class="pillars">
+        <div><span class="label">01 · Get found</span><h3 class="serif">Local SEO</h3><ul>
+          <li>Pages for what Indore searches: café in Saket Nagar, board game night, book club, pet-friendly café, private event space</li>
+          <li>Each event gets its own page, eligible for Google’s event listings and Maps</li>
+          <li>The menu as real text, so dishes show up in search</li>
+          <li>Linked to the Google Business Profile, where most walk-ins start</li></ul></div>
+        <div><span class="label">02 · Convert</span><h3 class="serif">Sales</h3><ul>
+          <li>One RSVP and payment link replaces Linktree</li>
+          <li>Community Room enquiry form for workshops, launches and birthdays</li>
+          <li>Sell ahead: pop-up dinner seats, gift cards, later beans and bakes</li>
+          <li>Call, WhatsApp, directions and delivery one tap away</li></ul></div>
+        <div><span class="label">03 · Bring back</span><h3 class="serif">Retention</h3><ul>
+          <li>Every RSVP becomes a guest on the list, with consent</li>
+          <li>The Thursday email and WhatsApp reminders fill the next event</li>
+          <li>A review ask after every event lifts Google and Zomato</li></ul></div>
+        <div><span class="label">04 · Measure</span><h3 class="serif">Know what works</h3><ul>
+          <li>Google Analytics and Search Console, free</li>
+          <li>See which pages, searches and posts bring bookings</li>
+          <li>Meta Pixel to re-show events to people who looked</li></ul></div>
+      </div>
+      <p class="fix">Now, two short parts: how the site should look, and how things run behind the counter.</p>
+    </section>
     <form id="f" autocomplete="on" onsubmit="return false"></form>
     <div class="finish" id="finish">
       <span class="label">All done</span>
@@ -152,6 +229,7 @@ const S = [
   {id:"lookNote",t:"Any café or brand sites you love? Paste links",type:"textarea",ph:"Links or names, and what you like about them",opt:true}
  ]},
  {id:"pages",part:1,t:"Sections to show",d:"Choose what goes on the site. We’ve pre-ticked the usual ones.",q:[
+  {id:"goals",t:"What should the website do for the business? Pick up to three",type:"multi",max:3,o:["More walk-ins from Google","Fuller events, fewer no-shows","Community Room bookings","Pre-sold dinners and gift cards","Guests coming back","More reviews","More delivery orders"]},
   {id:"sections",t:"What should the site include?",type:"multi",def:["This week & events","Rituals (Friday games, Sunday reads)","Menu","The space","Our story","Visit & map"],o:["This week & events","Rituals (Friday games, Sunday reads)","Menu","The space","Guest photos","Reviews","Our story","Community Room","Nook & Cranny","Visit & map","Journal / blog","Careers","Press & features","Gift cards","Shop (beans, merch)"]},
   {id:"menuStyle",t:"How should the menu appear?",type:"cards",o:[
     ["Full digital menu","Every item and price, easy to read on a phone."],
@@ -230,6 +308,7 @@ S.forEach((s,i)=>{
   toc.insertAdjacentHTML('beforeend',`<li><a href="#${s.id}" data-s="${s.id}">${s.t}</a></li>`);
 });
 toc.insertAdjacentHTML('beforeend',`<li><a href="#finish">Send</a></li>`);
+toc.insertAdjacentHTML('afterbegin',`<li class="ph-li">Start here</li><li class="pre"><a href="#audit">The audit</a></li><li class="pre"><a href="#growth">What the site does</a></li>`);
 
 // limit multi with max
 S.flatMap(s=>s.q).filter(q=>q.max).forEach(q=>{
@@ -306,7 +385,7 @@ document.getElementById('reset').onclick=()=>{
 
 // active section in toc
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section.sec,#finish').forEach(s=>io.observe(s));
+document.querySelectorAll('section.sec,section.audit,#finish').forEach(s=>io.observe(s));
 </script>
 </body>
 </html>
