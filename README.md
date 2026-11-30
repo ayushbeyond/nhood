@@ -2,6 +2,8 @@
 
 Website for **Neighbourhood**, Kitchen & Coffee Bar, 134 Saket Nagar Main Road, Indore ([@neighbourhood.idr](https://www.instagram.com/neighbourhood.idr/)).
 
+- `minimal.html` — alternative direction: minimal, photo-led, editorial (photos load from `assets/img/`).
+- `questionnaire.html` — features questionnaire for the founders (direction, pages, menu, bookings, content, practical). Answers autosave on the device and are sent via WhatsApp, copy or download. Set `WA_NUMBER` at the top of its script to receive answers directly.
 - `index.html` — the whole site, self-contained (fonts, photos and illustration embedded). Static, no build step.
 - `assets/photos/neighbourhood-team.webp` — team photo used in Our Story (loaded from file).
 - `assets/` — source files for edits: cleaned façade illustration, auto-rickshaw (editable SVG, from the supplied vector, recoloured to Indore green and yellow), logo.
